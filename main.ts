@@ -1,18 +1,16 @@
-// Dad Joke Showdown entry: one joke, told completely straight-faced.
-// thinking: the groan lands because "hot air" is both the fan's output and empty talk.
-// thinking_revised: say hello to a fan that sells hot air as a feature, deadpan.
-// One batch, no orders, no slot for a second punchline; hello to the gag.
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const here = fileURLToPath(new URL('.', import.meta.url));
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-const joke = 'I bought a ceiling fan yesterday. Turns out it is just a lot of hot air.';
+// thinking_revised (final): hello, say it once and let the table groan.
+// One batch, one crumb of a pun, one line delivered without a pause.
+// No orders for garnish: the byte count is the whole recipe here.
+// Leave every other slot empty; entry.txt is the entire meal.
 
-if (typeof here !== 'string') {
-  throw new Error('unable to resolve the entry directory');
-}
+const ownDir = fileURLToPath(new URL('.', import.meta.url));
+const outputDir = resolve(ownDir, process.env.MAKEFUN_OUTPUT_DIR ?? '/output');
+const joke = 'I asked the bread why it was sad. It said it was feeling crummy.';
 
-await mkdir(outputDir, { recursive: true });
-await writeFile(`${outputDir}/entry.txt`, joke, 'utf8');
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(resolve(outputDir, 'entry.txt'), joke, 'utf8');
 console.log(`entry.txt: ${Buffer.byteLength(joke, 'utf8')} bytes`);
